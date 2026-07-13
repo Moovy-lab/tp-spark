@@ -20,10 +20,8 @@ public class WordCountTask {
     }
 
     public void run(String inputFilePath, String outputDir) {
-        String master = "local[*]";
         SparkConf conf = new SparkConf()
-                .setAppName(WordCountTask.class.getName())
-                .setMaster(master);
+                .setAppName(WordCountTask.class.getName());
         JavaSparkContext sc = new JavaSparkContext(conf);
 
         JavaRDD<String> textFile = sc.textFile(inputFilePath);
